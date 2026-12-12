@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>English Through TED Talks · B1 Intermediate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F0E8;
+    --primary:#263D35;
+    --accent:#C6A77B;
+    --card:#FFFFFF;
+    --text:#263D35;
+    --muted:#8a948e;
+    --line:rgba(38,61,53,0.08);
+    --line-strong:rgba(38,61,53,0.14);
+    --soft:rgba(38,61,53,0.03);
+    --accent-soft:rgba(198,167,123,0.14);
+    --sidebar-w:272px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;line-height:1.25;color:var(--text)}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+  /* ===================== SIDEBAR ===================== */
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;
+    width:var(--sidebar-w);
+    background:var(--card);
+    border-right:1px solid var(--line);
+    display:flex;flex-direction:column;
+    z-index:20;
+  }
+
+  .sidebar-header{
+    padding:24px 24px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  .brand{
+    display:flex;align-items:center;gap:11px;margin-bottom:18px;
+  }
+  .brand-mark{
+    width:34px;height:34px;border-radius:9px;
+    background:var(--primary);
+    display:grid;place-items:center;
+    color:var(--accent);
+    font-family:'Fraunces',serif;font-weight:600;font-size:16px;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.2}
+  .brand-text strong{font-size:14px;font-weight:600;color:var(--primary);font-family:'Inter',sans-serif}
+  .brand-text small{font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:0.01em}
+
+  .course-badge{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:11px 13px;border-radius:9px;
+    background:var(--soft);
+  }
+  .course-badge .info{font-size:12px;color:var(--muted);line-height:1.3}
+  .course-badge .info strong{color:var(--primary);font-weight:600;display:block;font-size:13px}
+  .course-badge .level{
+    font-size:10.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--primary);
+    padding:3px 8px;border-radius:5px;
+    background:var(--accent-soft);
+  }
+
+  /* Sidebar nav */
+  .sidebar-nav{
+    padding:16px 14px;
+    border-bottom:1px solid var(--line);
+  }
+  .nav-item{
+    display:flex;align-items:center;gap:11px;
+    padding:9px 11px;border-radius:7px;
+    font-size:13.5px;font-weight:500;color:var(--text);
+    margin-bottom:2px;
+    transition:background .2s ease, color .2s ease;
+    cursor:pointer;
+  }
+  .nav-item:hover{background:var(--soft)}
+  .nav-item.active{
+    background:var(--primary);color:var(--bg);
+  }
+  .nav-item.active svg{color:var(--accent)}
+  .nav-item svg{color:var(--muted);flex-shrink:0}
+
+  /* Modules list */
+  .modules-section{
+    flex:1;overflow-y:auto;
+    padding:20px 14px 12px;
+  }
+  .modules-section::-webkit-scrollbar{width:5px}
+  .modules-section::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+
+  .section-title{
+    padding:0 11px;margin-bottom:12px;
+    font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  .module{
+    display:flex;align-items:flex-start;gap:11px;
+    padding:9px 11px;border-radius:7px;
+    margin-bottom:2px;
+    cursor:pointer;
+    transition:background .2s ease;
+    position:relative;
+  }
+  .module:hover{background:var(--soft)}
+  .module.current{
+    background:var(--accent-soft);
+  }
+  .module.current::before{
+    content:'';position:absolute;left:0;top:8px;bottom:8px;
+    width:2px;background:var(--accent);border-radius:2px;
+  }
+  .module.locked{opacity:0.5;cursor:not-allowed}
+  .module.locked:hover{background:transparent}
+
+  .module-status{
+    width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;
+    flex-shrink:0;margin-top:1px;
+    border:1.5px solid var(--line-strong);
+    background:var(--card);
+  }
+  .module.completed .module-status{
+    background:var(--primary);border-color:var(--primary);
+    color:var(--bg);
+  }
+  .module.current .module-status{
+    background:var(--accent);border-color:var(--accent);
+    color:var(--primary);
+  }
+  .module.locked .module-status{
+    background:var(--soft);border-color:var(--line);
+    color:var(--muted);
+  }
+
+  .module-info{flex:1;min-width:0}
+  .module-num{
+    font-size:10px;font-weight:500;color:var(--muted);
+    letter-spacing:0.08em;margin-bottom:2px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .module.current .module-num{color:var(--accent)}
+  .module-title{
+    font-size:13px;font-weight:500;color:var(--text);
+    line-height:1.35;
+  }
+  .module.current .module-title{color:var(--primary);font-weight:600}
+
+  /* Sidebar footer - progress */
+  .sidebar-footer{
+    padding:18px 22px 22px;
+    border-top:1px solid var(--line);
+  }
+  .progress-label{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:10px;
+  }
+  .progress-label span:first-child{
+    font-size:11px;font-weight:600;color:var(--primary);
+    letter-spacing:0.06em;text-transform:uppercase;
+  }
+  .progress-label span:last-child{
+    font-family:'Fraunces',serif;font-size:17px;color:var(--primary);font-weight:500;
+  }
+  .progress-bar{
+    height:3px;border-radius:2px;background:var(--line);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;width:28%;
+    background:var(--primary);
+    border-radius:2px;
+  }
+  .progress-sub{
+    font-size:11px;color:var(--muted);margin-top:10px;
+  }
+  .progress-sub strong{color:var(--primary);font-weight:600}
+
+  /* ===================== MAIN ===================== */
+  .main{
+    margin-left:var(--sidebar-w);
+    min-height:100vh;
+    display:flex;flex-direction:column;
+  }
+
+  /* Topbar */
+  .topbar{
+    height:60px;
+    background:var(--card);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 40px;
+    position:sticky;top:0;z-index:10;
+  }
+  .breadcrumb{
+    display:flex;align-items:center;gap:9px;
+    font-size:13px;color:var(--muted);
+  }
+  .breadcrumb a{transition:color .2s}
+  .breadcrumb a:hover{color:var(--primary)}
+  .breadcrumb .sep{color:var(--line-strong);font-size:11px}
+  .breadcrumb .current{color:var(--primary);font-weight:500}
+
+  .topbar-right{display:flex;align-items:center;gap:8px}
+  .user{
+    display:flex;align-items:center;gap:10px;
+    padding:4px 12px 4px 4px;border-radius:30px;
+    transition:background .2s;cursor:pointer;
+  }
+  .user:hover{background:var(--soft)}
+  .avatar{
+    width:30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--primary));
+    display:grid;place-items:center;
+    color:#fff;font-weight:600;font-size:11.5px;
+  }
+  .user-info{line-height:1.15}
+  .user-info strong{display:block;font-size:12.5px;font-weight:600;color:var(--primary)}
+  .user-info small{font-size:10.5px;color:var(--muted)}
+
+  /* Content */
+  .content{
+    flex:1;
+    padding:48px 40px 64px;
+    max-width:960px;
+    width:100%;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    gap:32px;
+  }
+
+  /* Lesson header */
+  .lesson-header{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    gap:32px;
+  }
+  .lesson-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+  .lesson-eyebrow .line{
+    width:20px;height:1px;background:var(--accent);
+  }
+  .lesson-header h1{
+    font-size:34px;margin-bottom:12px;
+    letter-spacing:-0.015em;
+  }
+  .lesson-header h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .lesson-header .sub{
+    font-size:14.5px;color:var(--muted);max-width:580px;line-height:1.65;
+  }
+  .lesson-actions{display:flex;gap:8px;flex-shrink:0;margin-top:6px}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 16px;border-radius:7px;
+    font-size:13px;font-weight:500;
+    border:1px solid var(--line-strong);
+    background:var(--card);color:var(--primary);
+    transition:all .2s ease;
+  }
+  .btn:hover{border-color:var(--primary);background:var(--card)}
+  .btn-primary{background:var(--primary);color:var(--bg);border-color:var(--primary)}
+  .btn-primary:hover{background:#1a2c26}
+
+  /* Video player */
+  .player{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .video{
+    aspect-ratio:16/8;
+    background:linear-gradient(135deg,#263D35 0%,#3a5a4e 55%,#C6A77B 100%);
+    position:relative;
+    display:grid;place-items:center;
+    cursor:pointer;
+  }
+  .video::before{
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 40%,rgba(255,255,255,0.1),transparent 55%);
+  }
+  .video::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top,rgba(38,61,53,0.5),transparent 35%);
+  }
+  .play{
+    width:64px;height:64px;border-radius:50%;
+    background:rgba(255,255,255,0.96);
+    display:grid;place-items:center;
+    z-index:2;
+    box-shadow:0 8px 28px rgba(0,0,0,0.2);
+    transition:transform .25s ease;
+  }
+  .video:hover .play{transform:scale(1.05)}
+  .play svg{margin-left:3px}
+
+  .video-overlay{
+    position:absolute;left:24px;bottom:20px;z-index:2;
+    color:#fff;
+  }
+  .video-overlay .speaker{
+    font-size:11px;opacity:0.8;margin-bottom:5px;
+    letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+  }
+  .video-overlay .title{
+    font-family:'Fraunces',serif;font-size:19px;font-weight:500;
+    font-style:italic;
+  }
+
+  .controls{
+    padding:12px 20px;
+    display:flex;align-items:center;gap:14px;
+    border-top:1px solid var(--line);
+    background:var(--card);
+  }
+  .ctrl-btn{
+    width:30px;height:30px;border-radius:6px;
+    display:grid;place-items:center;color:var(--primary);
+    transition:background .2s;
+  }
+  .ctrl-btn:hover{background:var(--soft)}
+  .ctrl-btn.play-ctrl{background:var(--primary);color:var(--bg)}
+  .ctrl-btn.play-ctrl:hover{background:#1a2c26}
+
+  .timeline{
+    flex:1;height:3px;background:var(--line);border-radius:2px;
+    position:relative;cursor:pointer;
+  }
+  .timeline-fill{
+    width:34%;height:100%;background:var(--primary);border-radius:2px;
+    position:relative;
+  }
+  .timeline-fill::after{
+    content:'';position:absolute;right:-4px;top:50%;transform:translateY(-50%);
+    width:9px;height:9px;border-radius:50%;background:var(--primary);
+    opacity:0;transition:opacity .2s;
+  }
+  .timeline:hover .timeline-fill::after{opacity:1}
+  .time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--muted);
+  }
+  .speed{
+    font-size:11px;font-weight:600;color:var(--primary);
+    padding:4px 8px;border-radius:5px;background:var(--soft);
+    cursor:pointer;
+  }
+
+  /* Tabs */
+  .tabs-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+  }
+  .tabs{
+    display:flex;
+    padding:0 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .tab{
+    padding:16px 18px;
+    font-size:13.5px;font-weight:500;color:var(--muted);
+    position:relative;cursor:pointer;
+    transition:color .2s;
+  }
+  .tab:hover{color:var(--primary)}
+  .tab.active{color:var(--primary);font-weight:600}
+  .tab.active::after{
+    content:'';position:absolute;left:18px;right:18px;bottom:-1px;
+    height:1.5px;background:var(--accent);
+  }
+
+  .tab-content{padding:36px 40px}
+
+  /* Transcript tab */
+  .transcript{
+    font-size:16.5px;line-height:2;color:var(--text);
+    font-family:'Fraunces',serif;font-weight:400;
+    max-height:440px;overflow-y:auto;
+    padding-right:8px;
+  }
+  .transcript::-webkit-scrollbar{width:5px}
+  .transcript::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+  .transcript p{margin-bottom:22px}
+  .transcript .word{
+    cursor:pointer;border-radius:2px;
+    transition:color .15s;
+  }
+  .transcript .word:hover{color:var(--accent)}
+  .transcript .word.vocab{
+    color:var(--primary);
+    border-bottom:1px solid var(--accent);
+    font-weight:500;
+  }
+  .transcript .timestamp{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;color:var(--muted);
+    margin-right:10px;font-weight:500;
+    vertical-align:2px;
+    letter-spacing:0.02em;
+  }
+  .transcript .active-line{
+    color:var(--primary);
+  }
+  .transcript .active-line .timestamp{color:var(--accent)}
+
+  /* Vocabulary tab */
+  .vocab-list{display:none;flex-direction:column;gap:2px}
+  .vocab-list.active{display:flex}
+  .vocab-item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;
+    padding:18px 4px;
+    border-bottom:1px solid var(--line);
+    transition:background .2s;
+  }
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-item:hover{background:var(--soft);margin:0 -8px;padding:18px 12px;border-radius:6px}
+  .vocab-word{
+    font-family:'Fraunces',serif;font-size:18px;font-weight:500;color:var(--primary);
+  }
+  .vocab-phonetic{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);
+    margin-top:3px;
+  }
+  .vocab-def{font-size:14px;color:var(--text);line-height:1.55}
+  .vocab-def small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;font-style:italic}
+  .vocab-actions{display:flex;gap:4px}
+  .vocab-btn{
+    width:30px;height:30px;border-radius:6px;
+    display:grid;place-items:center;color:var(--muted);
+    transition:all .2s;
+  }
+  .vocab-btn:hover{background:var(--accent-soft);color:var(--primary)}
+  .vocab-btn.saved{color:var(--accent)}
+
+  /* Lesson nav */
+  .lesson-nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 24px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    margin-top:8px;
+  }
+  .lesson-nav-btn{
+    display:flex;align-items:center;gap:14px;
+    padding:6px;cursor:pointer;
+    transition:opacity .2s;
+  }
+  .lesson-nav-btn:hover{opacity:0.7}
+  .lesson-nav-btn .arrow{
+    width:34px;height:34px;border-radius:8px;
+    background:var(--soft);display:grid;place-items:center;
+    color:var(--primary);
+    transition:background .2s;
+  }
+  .lesson-nav-btn:hover .arrow{background:var(--accent-soft)}
+  .lesson-nav-btn.next .arrow{background:var(--primary);color:var(--bg)}
+  .lesson-nav-btn.next:hover .arrow{background:#1a2c26}
+  .lesson-nav-btn small{display:block;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:2px}
+  .lesson-nav-btn strong{display:block;font-size:14px;color:var(--primary);font-weight:500;font-family:'Fraunces',serif}
+  .lesson-nav-btn.next{text-align:right}
+  .lesson-nav-center{
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .lesson-dots{display:flex;gap:5px}
+  .lesson-dots span{
+    width:18px;height:2px;border-radius:1px;background:var(--line-strong);
+  }
+  .lesson-dots span.done{background:var(--primary)}
+  .lesson-dots span.current{background:var(--accent);width:26px}
+  .lesson-nav-center small{font-size:11px;color:var(--muted);letter-spacing:0.04em}
+
+  /* Responsive */
+  @media (max-width:900px){
+    :root{--sidebar-w:0px}
+    .sidebar{transform:translateX(-100%)}
+    .content{padding:28px 20px 48px}
+    .topbar{padding:0 20px}
+    .tab-content{padding:28px 24px}
+    .lesson-header{flex-direction:column;gap:20px}
+    .lesson-header h1{font-size:26px}
+    .transcript{font-size:15px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== SIDEBAR ===================== -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <div class="brand-text">
+        <strong>English Through TED</strong>
+        <small>Learning Platform</small>
+      </div>
+    </div>
+    <div class="course-badge">
+      <div class="info">
+        <strong>B1 Intermediate</strong>
+        Listening & Vocabulary
+      </div>
+      <span class="level">B1</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Course Overview
+    </div>
+    <div class="nav-item active">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      My Lessons
+    </div>
+    <div class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      My Progress
+    </div>
+    <div class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Conversation Club
+    </div>
+    <div class="nav-item">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Settings
+    </div>
+  </nav>
+
+  <div class="modules-section">
+    <div class="section-title">Course Modules</div>
+
+    <div class="module completed">
+      <div class="module-status">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">01</div>
+        <div class="module-title">Introductions & First Impressions</div>
+      </div>
+    </div>
+
+    <div class="module completed">
+      <div class="module-status">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">02</div>
+        <div class="module-title">The Power of Body Language</div>
+      </div>
+    </div>
+
+    <div class="module current">
+      <div class="module-status">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">03 · In progress</div>
+        <div class="module-title">Understanding Emotions</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-status"></div>
+      <div class="module-info">
+        <div class="module-num">04</div>
+        <div class="module-title">Technology & Daily Life</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-status"></div>
+      <div class="module-info">
+        <div class="module-num">05</div>
+        <div class="module-title">Health & Well-being</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <div class="module-status"></div>
+      <div class="module-info">
+        <div class="module-num">06</div>
+        <div class="module-title">Environment & Our Planet</div>
+      </div>
+    </div>
+
+    <div class="module locked">
+      <div class="module-status">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">07</div>
+        <div class="module-title">Education & Learning</div>
+      </div>
+    </div>
+
+    <div class="module locked">
+      <div class="module-status">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">08</div>
+        <div class="module-title">Work & Career</div>
+      </div>
+    </div>
+
+    <div class="module locked">
+      <div class="module-status">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">09</div>
+        <div class="module-title">Culture & Identity</div>
+      </div>
+    </div>
+
+    <div class="module locked">
+      <div class="module-status">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div class="module-info">
+        <div class="module-num">10</div>
+        <div class="module-title">The Future of Communication</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="progress-label">
+      <span>Progress</span>
+      <span>28%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill"></div></div>
+    <div class="progress-sub"><strong>14 of 48</strong> lessons completed</div>
+  </div>
+</aside>
+
+<!-- ===================== MAIN ===================== -->
+<main class="main">
+
+  <header class="topbar">
+    <nav class="breadcrumb">
+      <a href="#">Course</a>
+      <span class="sep">/</span>
+      <a href="#">Module 03</a>
+      <span class="sep">/</span>
+      <span class="current">Listening for emotional cues</span>
+    </nav>
+    <div class="topbar-right">
+      <div class="user">
+        <div class="avatar">EM</div>
+        <div class="user-info">
+          <strong>Elena M.</strong>
+          <small>B1 · Week 6</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <div class="lesson-header">
+      <div>
+        <div class="lesson-eyebrow"><span class="line"></span> Lesson 02 · Module 03</div>
+        <h1>Listening for <em>emotional cues</em></h1>
+        <p class="sub">Learn to recognise how speakers use tone, pace and vocabulary to express feelings — through a talk by psychologist Susan David on emotional agility.</p>
+      </div>
+      <div class="lesson-actions">
+        <button class="btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          Save
+        </button>
+        <button class="btn btn-primary">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          Mark complete
+        </button>
+      </div>
+    </div>
+
+    <!-- Video player -->
+    <div class="player">
+      <div class="video">
+        <div class="play">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#263D35"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </div>
+        <div class="video-overlay">
+          <div class="speaker">Susan David · TEDxBoston</div>
+          <div class="title">The gift and power of emotional courage</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctrl-btn" aria-label="Back 10s">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        </button>
+        <button class="ctrl-btn play-ctrl" aria-label="Play">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button class="ctrl-btn" aria-label="Forward 10s">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <span class="time">05:24</span>
+        <div class="timeline"><div class="timeline-fill"></div></div>
+        <span class="time">14:58</span>
+        <span class="speed">0.75×</span>
+        <button class="ctrl-btn" aria-label="Subtitles">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h2m2 0h2m2 0h2M7 11h4m4 0h2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-card">
+      <div class="tabs">
+        <div class="tab active" data-tab="transcript">Transcript</div>
+        <div class="tab" data-tab="vocab">Vocabulary</div>
+        <div class="tab" data-tab="exercises">Listening exercises</div>
+        <div class="tab" data-tab="notes">Notes</div>
+      </div>
+
+      <div class="tab-content">
+        <div class="transcript" id="tab-transcript">
+          <p><span class="timestamp">00:12</span> We live in a world that is essentially <span class="word vocab">obsessed</span> with positivity. If you look at the covers of magazines at any bookstore, you'll see that they are full of advice about how to <span class="word vocab">banish</span> negative thoughts and feelings.</p>
+
+          <p><span class="timestamp">00:38</span> And this, I think, is creating a kind of <span class="word vocab">emotional</span> <span class="word vocab">rigidity</span> in our society. Because what we're essentially being told is that certain emotions and experiences are <span class="word vocab">acceptable</span>, and others should be <span class="word vocab">pushed aside</span>.</p>
+
+          <p class="active-line"><span class="timestamp">01:05</span> But the <span class="word vocab">research</span> is very clear. When we <span class="word vocab">deny</span> our emotions, they don't disappear. Instead, they <span class="word vocab">intensify</span> and they <span class="word vocab">shape</span> the way we think, the way we <span class="word vocab">interact</span> with others, and ultimately, the choices we make.</p>
+
+          <p><span class="timestamp">01:32</span> So what's the <span class="word vocab">alternative</span>? The alternative is what I call <span class="word vocab">emotional agility</span> — the ability to be with our emotions and experiences with <span class="word vocab">curiosity</span>, <span class="word vocab">compassion</span> and courage.</p>
+
+          <p><span class="timestamp">02:01</span> Let me tell you a story. A few years ago, I was working with a client — let's call her Sarah — who was a successful executive at a major technology company. Sarah was <span class="word vocab">struggling</span> with feelings of <span class="word vocab">inadequacy</span> after being passed over for a promotion.</p>
+
+          <p><span class="timestamp">02:28</span> She came to me saying, "I just need to <span class="word vocab">get over</span> this. I need to be more positive." But the more she tried to <span class="word vocab">suppress</span> her feelings, the more they <span class="word vocab">surfaced</span> in other ways — through <span class="word vocab">irritability</span>, through difficulty sleeping, through a growing sense of <span class="word vocab">disconnection</span> from her work.</p>
+        </div>
+
+        <div class="vocab-list" id="tab-vocab">
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-word">rigidity</div>
+              <div class="vocab-phonetic">/rɪˈdʒɪd.ɪ.ti/</div>
+            </div>
+            <div class="vocab-def">
+              the quality of being strict, inflexible, or unable to change
+              <small>"emotional rigidity prevents us from adapting to new situations"</small>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn saved" aria-label="Saved"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              <button class="vocab-btn" aria-label="Play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-word">banish</div>
+              <div class="vocab-phonetic">/ˈbæn.ɪʃ/</div>
+            </div>
+            <div class="vocab-def">
+              to get rid of something completely; to make something disappear
+              <small>"we cannot simply banish negative thoughts"</small>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn saved" aria-label="Saved"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              <button class="vocab-btn" aria-label="Play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-word">emotional agility</div>
+              <div class="vocab-phonetic">/ɪˈmoʊ.ʃən.əl əˈdʒɪl.ɪ.ti/</div>
+            </div>
+            <div class="vocab-def">
+              the ability to be with difficult emotions without being controlled by them
+              <small>"emotional agility is a core life skill"</small>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              <button class="vocab-btn" aria-label="Play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-word">suppress</div>
+              <div class="vocab-phonetic">/səˈpres/</div>
+            </div>
+            <div class="vocab-def">
+              to stop something from being expressed or shown; to hold back
+              <small>"suppressing emotions often makes them stronger"</small>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              <button class="vocab-btn" aria-label="Play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+          <div class="vocab-item">
+            <div>
+              <div class="vocab-word">inadequacy</div>
+              <div class="vocab-phonetic">/ɪnˈæd.ɪ.kwə.si/</div>
+            </div>
+            <div class="vocab-def">
+              the feeling of not being good enough or not having the right qualities
+              <small>"feelings of inadequacy are universal"</small>
+            </div>
+            <div class="vocab-actions">
+              <button class="vocab-btn" aria-label="Save"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+              <button class="vocab-btn" aria-label="Play"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lesson nav -->
+    <div class="lesson-nav">
+      <div class="lesson-nav-btn prev">
+        <div class="arrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </div>
+        <div>
+          <small>Previous</small>
+          <strong>Naming your emotions</strong>
+        </div>
+      </div>
+      <div class="lesson-nav-center">
+        <div class="lesson-dots">
+          <span class="done"></span>
+          <span class="current"></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <small>Lesson 2 of 5</small>
+      </div>
+      <div class="lesson-nav-btn next">
+        <div>
+          <small>Next</small>
+          <strong>The function of sadness</strong>
+        </div>
+        <div class="arrow">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab');
+  const contents = {
+    transcript: document.getElementById('tab-transcript'),
+    vocab: document.getElementById('tab-vocab')
+  };
+
+  tabs.forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+      const key = tab.dataset.tab;
+      Object.values(contents).forEach(c=>c && c.classList.remove('active'));
+      if(contents[key]) contents[key].classList.add('active');
+    });
+  });
+
+  // Vocabulary words clickable in transcript
+  document.querySelectorAll('.transcript .word.vocab').forEach(w=>{
+    w.addEventListener('click',()=>{
+      tabs.forEach(t=>t.classList.remove('active'));
+      document.querySelector('[data-tab="vocab"]').classList.add('active');
+      Object.values(contents).forEach(c=>c && c.classList.remove('active'));
+      contents.vocab.classList.add('active');
+    });
+  });
+
+  // Timeline click
+  const timeline = document.querySelector('.timeline');
+  const timeStart = document.querySelector('.controls .time');
+  if(timeline){
+    timeline.addEventListener('click',(e)=>{
+      const rect = timeline.getBoundingClientRect();
+      const pct = ((e.clientX - rect.left) / rect.width) * 100;
+      document.querySelector('.timeline-fill').style.width = pct + '%';
+      const totalSec = 14*60 + 58;
+      const cur = Math.floor(totalSec * pct/100);
+      const m = String(Math.floor(cur/60)).padStart(2,'0');
+      const s = String(cur%60).padStart(2,'0');
+      timeStart.textContent = `${m}:${s}`;
+    });
+  }
+
+  // Module click
+  document.querySelectorAll('.module:not(.locked)').forEach(m=>{
+    m.addEventListener('click',()=>{
+      document.querySelectorAll('.module').forEach(x=>x.classList.remove('current'));
+      m.classList.add('current');
+    });
+  });
+</script>
+
+</body>
+</html>
